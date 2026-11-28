@@ -68,6 +68,14 @@ for mod in EdgeWalk ChenGraph ChenOrbit ChenBalance ChenTransfer Result; do
 done
 ```
 
+Two further proof checkers, Nanoda and Lean4Lean, accepted the exported main theorem. The export contains 10,857 declarations. It was produced by rebuilding all six modules from public revision `de5b34c` and exporting `ChenWitness.minimum_degree_transfer` with `leanexport`. The verification record includes the exact dependency revisions, the SHA-256 digest of the export and the axiom report. [Independent kernel checks](verification/independent-kernels.json)
+
+With `leanexport` installed for the pinned toolchain, reproduce the export from the built project with this command.
+
+```sh
+lake env leanexport ChenTransfer -- ChenWitness.minimum_degree_transfer > witness.jsonl
+```
+
 Two Python checks can be run with the standard library. The first evolves the full 240-coordinate state through its period and independently computes the sector polynomials and powers. The second was written by Claude from the graph construction and the question, without access to the project sources. It enumerates the graph, applies all 30 steps using exact fractions and reports the support and amplitude of the final vector. [Full-period and spectral check](scripts/verify.py) · [Independent 30-step check](scripts/claude_independent.py)
 
 ```sh
