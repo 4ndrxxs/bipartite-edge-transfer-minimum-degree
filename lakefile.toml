@@ -1,0 +1,19 @@
+name = "MinimumDegreeEdgeTransfer"
+version = "0.1.0"
+defaultTargets = ["Result"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Result"
+roots = ["Result"]
+globs = ["Result"]
+
+[[lean_lib]]
+name = "Walks"
+srcDir = "physics"
+roots = ["EdgeWalk", "ChenGraph", "ChenOrbit", "ChenBalance", "ChenTransfer"]
+globs = ["EdgeWalk", "ChenGraph", "ChenOrbit", "ChenBalance", "ChenTransfer"]

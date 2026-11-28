@@ -1,0 +1,192 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,top=24mm,bottom=24mm,left=25mm,right=25mm]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Perfect edge transfer on a bipartite graph of minimum degree four},
+  pdfauthor={4ndrxxs},pdfsubject={Discrete quantum walks on graphs}}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ev}{\mathrm{e}}
+\newcommand{\od}{\mathrm{o}}
+\newcommand{\id}{I}
+
+\title[Perfect edge transfer on a bipartite graph]{Perfect edge transfer on a bipartite graph\\
+  of minimum degree four}
+\author{\textnormal{\lowercase{4ndrxxs}}}
+\date{}
+\keywords{Discrete quantum walk, perfect state transfer, bipartite graph}
+\subjclass[2020]{05C50, 05C81}
+
+\begin{document}
+\begin{abstract}
+Chen, Godsil, Sobchuk and Zhan asked whether their bipartite walk can
+exhibit perfect state transfer on a graph of minimum degree at least three.
+We construct a connected simple graph of minimum degree four on which
+the walk transfers one edge state to another after exactly 30 steps.
+The graph is a blow-up of a 16-cycle. Its half-turn splits the relevant
+edge amplitudes into two spaces whose walk operators have orders 6 and 20.
+\end{abstract}
+\maketitle
+
+\section{The walk and the graph}
+
+In the bipartite walk of Chen, Godsil, Sobchuk and Zhan~\cite{CGSZ}, the
+state space of a bipartite graph \(G\) is \(\C^{E(G)}\). Write \(\delta_e\)
+for the unit vector at an edge \(e\). Each colour class \(p\) defines a
+reflection \(R_p\). At a vertex \(v\) of that colour it acts on every
+incident edge \(e\) by
+\[
+    (R_p x)_e=\frac{2}{\deg(v)}\sum_{f\ni v}x_f-x_e .
+\]
+One step is \(U=R_{\ev}R_{\od}\), where the odd reflection acts first.
+Perfect state transfer from \(e\) to \(f\) means
+\(U^t\delta_e=\gamma\delta_f\) for a positive integer \(t\) and
+\(|\gamma|=1\). In all examples reported in~\cite{CGSZ}, some vertex has
+degree at most two. Section~10 of that paper (journal p.~23, preprint
+p.~26) asks whether minimum degree at least three is possible.
+
+Replace vertex \(i\) of a 16-cycle by an independent set \(C_i\) of
+size \(s_i\), with \(s_{i+8}=s_i\) as tabulated below. Insert all
+edges between \(C_i\) and \(C_{i+1}\), reading indices modulo 16.
+This interface \(F_i\) has \(w_i=s_i s_{i+1}\) edges, and every
+vertex of \(C_i\) has degree \(d_i=s_{i-1}+s_{i+1}\).
+\[
+\begin{array}{c@{\qquad}rrrrrrrr}
+  \toprule
+  i\bmod 8 &0&1&2&3&4&5&6&7\\
+  \midrule
+  s_i &1&1&5&3&5&3&5&9\\
+  w_i &1&5&15&15&15&15&45&9\\
+  d_i &10&6&4&10&6&10&12&6\\
+  \bottomrule
+\end{array}
+\]
+This connected simple bipartite graph has 64 vertices, 240 edges and
+minimum degree four. Its colour classes are the unions of the even and
+odd cells, respectively. Let \(e\) and \(f\) be the unique edges in
+\(F_0\) and \(F_8\).
+
+\begin{theorem}\label{thm}
+The bipartite walk exchanges \(\delta_e\) and \(\delta_f\) with phase
+\(+1\). Their least transfer time is 30 and their least positive return
+time is 60.
+\end{theorem}
+
+\section{Reduction to four vertex coordinates}
+
+Let \(W\) be the space of amplitudes constant on each \(F_i\), and write
+\(x_i\) for the amplitude on a single edge of \(F_i\). At a vertex of
+\(C_i\), the mean of the incident amplitudes is
+\begin{equation}\label{eq:mean}
+ m_i=\frac{s_{i-1}x_{i-1}+s_{i+1}x_i}{d_i}.
+\end{equation}
+The local reflection replaces the pair \((x_{i-1},x_i)\) by
+\((2m_i-x_{i-1},2m_i-x_i)\), so both reflections preserve \(W\).
+On \(W\) the half-turn \(H\) exchanges the coordinates \(i\) and \(i+8\)
+and commutes with both reflections. Its two eigenspaces \(W_\epsilon\), for
+\(\epsilon=\pm1\), consist of vectors satisfying
+\(x_{i+8}=\epsilon x_i\). The restriction \(U_\epsilon\) of \(U\) to
+\(W_\epsilon\) is unitary for the squared norm \(2\sum_{i=0}^7 w_i|x_i|^2\).
+
+Fix \(\epsilon\). On either colour class \(p\), use four vertex values,
+one per cell of that colour among \(C_0,\ldots,C_7\), extended by
+\(h_{i+8}=\epsilon h_i\). Let \(L_p\) lift these values to edges by
+copying the value at the endpoint of colour \(p\), and let \(D_p\) take
+the mean of edge values at each vertex of that colour. Then
+\(D_pL_p=\id_4\) and \(R_p=2L_pD_p-\id_8\) on \(W_\epsilon\).
+Put \(M_\epsilon=D_{\ev}L_{\od}D_{\od}L_{\ev}\). It acts on the even
+cells by taking the neighbour average
+\((s_{i-1}h_{i-1}+s_{i+1}h_{i+1})/d_i\) twice.
+In the order \(0,2,4,6\), this gives
+\begin{equation}\label{eq:matrix}
+ B_\epsilon=24M_\epsilon=
+ \begin{pmatrix}
+ 4&2&0&18\epsilon\\
+ 1&14&9&0\\
+ 0&6&12&6\\
+ 3\epsilon&0&3&18
+ \end{pmatrix}.
+\end{equation}
+
+The characteristic polynomial of the edge walk can be recovered as
+\begin{equation}\label{eq:mapping}
+ \det(z\id_8-U_\epsilon)
+ =\det\bigl((z+1)^2\id_4-4zM_\epsilon\bigr).
+\end{equation}
+Indeed, \(z\id_8-U_\epsilon=z\id_8+R_{\od}-2L_{\ev}D_{\ev}R_{\od}\).
+For \(z\ne\pm1\), the matrix determinant lemma gives
+\[
+ \det(z\id_8+R_{\od})
+ \det\!\left(\id_4-2D_{\ev}R_{\od}(z\id_8+R_{\od})^{-1}L_{\ev}\right).
+\]
+The first determinant is \((z^2-1)^4\), since each eigenspace of
+\(R_{\od}\) has dimension four. In the second, substitute
+\(R_{\od}(z\id_8+R_{\od})^{-1}=(zR_{\od}-\id_8)/(z^2-1)\).
+The denominators cancel, giving~\eqref{eq:mapping} as a polynomial
+identity.
+
+\section{Spectrum and transfer time}
+
+Let \(b_\epsilon(y)=\det(y\id_4-B_\epsilon)\). For \(B_+\), the column
+vectors
+\[
+ (-5,1,-1,1)^{\mathsf T},\quad(1,1,-1,0)^{\mathsf T},\quad
+ (1,-2,-1,1)^{\mathsf T},\quad(1,1,1,1)^{\mathsf T}
+\]
+have eigenvalues \(0,6,18,24\), respectively. In the determinant for
+\(b_\epsilon\), the terms with an odd number of factors \(\epsilon\)
+come from the two oriented 4-cycles of~\eqref{eq:matrix}. Each
+contributes \(-324\epsilon\), since
+\(2\cdot9\cdot6\cdot3=18\cdot3\cdot6\cdot1=324\). Thus
+\[
+ b_+(y)=y(y-6)(y-18)(y-24),\qquad b_-(y)=b_+(y)+1296 .
+\]
+By~\eqref{eq:mapping}, \(\chi_\epsilon(z)=\det(z\id_8-U_\epsilon)\)
+is \((z/6)^4 b_\epsilon(6(z+1)^2/z)\), which yields
+\begin{align*}
+ \chi_+(z)&=(z-1)^2(z+1)^2(z^2-z+1)(z^2+z+1),\\
+ \chi_-(z)&=\chi_+(z)+z^4=z^8-z^6+z^4-z^2+1.
+\end{align*}
+All roots of \(\chi_+\) are sixth roots of unity. The roots of
+\(\chi_-=(z^{10}+1)/(z^2+1)\) are the primitive twentieth roots of
+unity. Diagonalizability gives \(U_+^6=\id\) and
+\(U_-^{10}=-\id\). Consequently \(U^{30}|_W=H\), as both operators
+act by \(+1\) on \(W_+\) and by \(-1\) on \(W_-\). In particular
+\(U^{30}\delta_e=\delta_f\) and \(U^{30}\delta_f=\delta_e\).
+
+To find the least transfer time, write \(a=(1,0,\ldots,0)^{\mathsf T}\)
+in the eight interface coordinates. The two components of \(\delta_e\)
+each have coordinates \(a/2\). Its negative component has period 20.
+Its positive component has period dividing 6 and divisible by 3, since
+\((U_+^2a)_4=1/6\). Indeed, the four ordered reflections in two steps
+take amplitude from interface 0 to interface 4 along
+\(0,1,2,3,4\) with successive factors \(1/3,1/2,1,1\)
+from~\eqref{eq:mean}. The period of \(\delta_e\) is therefore 60,
+as is the period of its translate \(\delta_f\). The sum of all
+edge amplitudes is preserved by every reflection, so any single-edge
+state reached from \(\delta_e\) has phase \(+1\). Since
+\(\delta_f=U^{30}\delta_e\), transfer occurs precisely when
+\(t\equiv30\pmod{60}\). This proves Theorem~\ref{thm}.
+
+\smallskip
+\noindent\emph{Verification.}
+The \href{https://github.com/4ndrxxs/bipartite-edge-transfer-minimum-degree}{companion repository}
+contains a Lean~4 proof of the graph properties, transfer and minimal times.
+Its exact rational checker also evolves all 240 coordinates, finding
+single-edge states only at steps 30 and 60 among the first 60 positive steps.
+
+\smallskip
+\noindent\emph{Acknowledgment.}
+OpenAI's Codex assisted with the construction, the exact computations
+and the preparation of this manuscript.
+
+\begin{thebibliography}{1}
+\bibitem{CGSZ}
+Qiuting Chen, Chris Godsil, Mariia Sobchuk and Hanmeng Zhan,
+\textit{Hamiltonians of bipartite walks},
+Electron. J. Combin. \textbf{31} (2024), no.~4, Paper P4.10.
+\href{https://doi.org/10.37236/12040}{doi:10.37236/12040}.
+Preprint \href{https://arxiv.org/abs/2207.01673v1}{arXiv:2207.01673v1} (2022).
+\end{thebibliography}
+\end{document}

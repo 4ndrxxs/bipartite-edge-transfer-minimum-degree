@@ -44,3 +44,37 @@ $$
 $$
 
 The operators are unitary in the inner product weighted by the interface sizes. The roots of $\chi_+$ are sixth roots of unity, so $U_+^6=I$. Since $(z^2+1)\chi_-(z)=z^{10}+1$, Cayley–Hamilton gives $U_-^{10}=-I$. At time 30 the action is therefore $+I$ on the symmetric part and $-I$ on the antisymmetric part. This is precisely translation by eight layers. Both distinguished interfaces contain a single edge, which proves the stated transfer between the individual edge states.
+
+For this pair the first transfer occurs at step 30 and the first positive return at step 60. The manuscript derives the two characteristic polynomials from four-dimensional matrices and proves both minimal times. [English manuscript (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+
+## Formal proof
+
+The main Lean theorem, `ChenWitness.minimum_degree_transfer`, gives explicit endpoint maps for 240 edges and proves that they specify a connected simple bipartite graph on 64 vertices with minimum degree four. Its conclusion equates the entire complex state after 30 applications of the walk with the standard basis vector of a distinct edge. [Main theorem](physics/ChenTransfer.lean) · [Graph and endpoints](physics/ChenGraph.lean) · [Walk definition](physics/EdgeWalk.lean)
+
+The formal proof follows the amplitudes directly. It checks an integer table for all 120 individual reflections in a 60-step period and proves that each row lifts to the update on every edge of the graph. The declarations `at_thirty` and `reverse_at_thirty` prove transfer in both directions. The declarations `no_earlier_perfect_transfer`, `at_sixty` and `no_earlier_perfect_return` give the first transfer and first positive return from the starting edge, allowing any complex phase of modulus one. [Integer recurrence](physics/ChenOrbit.lean) · [Lifting the amplitudes](physics/ChenBalance.lean) · [Public declarations](Result.lean)
+
+### Reproducing the checks
+
+From the repository root, use the Lean toolchain in `lean-toolchain`. The manifest pins mathlib and its dependencies.
+
+The release was built with Lean 4.36.0. Replaying all six project modules with `leanchecker` succeeded. Each declaration in `Result.lean` uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+```sh
+lake exe cache get
+lake build
+lake env lean Result.lean
+for mod in EdgeWalk ChenGraph ChenOrbit ChenBalance ChenTransfer Result; do
+  lake env leanchecker -v "$mod"
+done
+```
+
+Two Python checks can be run with the standard library. The first evolves the full 240-coordinate state through its period and independently computes the sector polynomials and powers. The second was written by Claude from the graph construction and the question, without access to the project sources. It enumerates the graph, applies all 30 steps using exact fractions and reports the support and amplitude of the final vector. [Full-period and spectral check](scripts/verify.py) · [Independent 30-step check](scripts/claude_independent.py)
+
+```sh
+python scripts/verify.py --sectors
+python scripts/claude_independent.py
+```
+
+## Publication record
+
+The construction and its spectral proof were posted on 28 November 2026 at 14:40:14 UTC. The accompanying search note records the original question, related work on other types of states and the scope of the search for an earlier answer. [Dated proof](https://github.com/4ndrxxs/bipartite-edge-transfer-minimum-degree/commit/bb1702e34a8aee3c4eb92236bc3b6e0368c43256) · [Prior work and search scope](PRIOR-WORK.md)
